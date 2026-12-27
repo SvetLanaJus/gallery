@@ -3,27 +3,42 @@ import { galleryData } from "../data/galleryData"
 
 export default function Gallery() {
   return (
-    <section className="px-6 py-20">
+    <section className="px-6 py-24">
       <div className="max-w-7xl mx-auto">
 
-        <h2 className="text-4xl font-bold mb-4">
-          Featured Gallery
-        </h2>
+      {/* HEADER */}
+        <div className="mb-12">
+          <p className="mb-3 text-sm font-semibold tracking-[0.3em] text-blue-400">
+            MY WORK
+          </p>
 
-        <p className="text-gray-400 mb-10">
-          Explore some of my latest creative work.
-        </p>
+        <h2 className="text-4xl font-bold tracking-tight md:text-5xl">
+            Featured Gallery
+          </h2>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
-          {galleryData.map((item) => (
-            <GalleryCard
-              key={item.title}
-              image={item.image}
-              title={item.title}
-              description={item.description}
-            />
-          ))}
+        <p className="mt-4 max-w-2xl text-gray-400">
+            Explore some of my latest creative work.
+          </p>
         </div>
+
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
+  {galleryData.map((item) => (
+    <div
+      key={item.title}
+      className={
+        item.size === "large"
+          ? "sm:col-span-2"
+          : ""
+      }
+    >
+      <GalleryCard
+        image={item.image}
+        title={item.title}
+        description={item.description}
+      />
+    </div>
+  ))}
+</div>
 
       </div>
     </section>
