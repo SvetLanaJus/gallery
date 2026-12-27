@@ -21,6 +21,9 @@ export default function Navbar() {
           <Link to="/" className={linkClass("/")}>
             Home
           </Link>
+          <Link to="/gallery" className={linkClass("/gallery")}>
+            Gallery
+          </Link>
           <Link to="/about" className={linkClass("/about")}>
             About
           </Link>
@@ -48,7 +51,13 @@ export default function Navbar() {
           >
             Home
           </Link>
-
+          <Link
+           to="/gallery"
+           className={linkClass("/gallery")}
+           onClick={() => setOpen(false)}
+          >
+           Gallery
+          </Link>
           <Link
             to="/about"
             className={linkClass("/about")}

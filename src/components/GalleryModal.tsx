@@ -20,7 +20,7 @@ export default function GalleryModal({
         flex
         items-center
         justify-center
-        bg-black/80
+        bg-black/90
         p-6
         animate-fade-in
       "

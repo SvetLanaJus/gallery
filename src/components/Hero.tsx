@@ -1,4 +1,5 @@
 import artwork from "../assets/kot.jpg"
+import { Link } from "react-router-dom"
 
 export default function Hero() {
   return (
@@ -20,9 +21,12 @@ export default function Hero() {
             collected in one place.
           </p>
 
-          <button className="bg-blue-500 hover:bg-blue-600 px-8 py-3 rounded-lg font-semibold transition duration-300">
+          <Link
+            to="/gallery"
+            className="inline-block bg-blue-500 hover:bg-blue-600 px-8 py-3 rounded-lg font-semibold transition duration-300"
+          >
             Explore Gallery
-          </button>
+          </Link>
         </div>
 
         {/* 3D IMAGE AREA */}
