@@ -1,3 +1,4 @@
+
 import { useState } from "react"
 import GalleryModal from "./GalleryModal"
 
@@ -5,12 +6,14 @@ type GalleryCardProps = {
   image: string
   title: string
   description: string
+  size: "large" | "normal"
 }
 
 export default function GalleryCard({
   image,
   title,
   description,
+  size,
 }: GalleryCardProps) {
 
   const [isModalOpen, setIsModalOpen] = useState(false)
@@ -21,6 +24,7 @@ export default function GalleryCard({
         className="
           group
           relative
+          h-full
           overflow-hidden
           rounded-2xl
           bg-gray-900
@@ -34,7 +38,13 @@ export default function GalleryCard({
       >
 
         {/* IMAGE */}
-        <div className="relative aspect-square overflow-hidden">
+        <div
+          className={
+            size === "large"
+              ? "relative aspect-[4/3] overflow-hidden"
+              : "relative aspect-square overflow-hidden"
+          }
+        >
 
           <img
             src={image}
@@ -96,7 +106,6 @@ export default function GalleryCard({
 
         {/* TEXT */}
         <div className="p-5">
-
           <h3 className="mb-2 text-xl font-semibold">
             {title}
           </h3>
@@ -104,7 +113,6 @@ export default function GalleryCard({
           <p className="text-gray-400">
             {description}
           </p>
-
         </div>
 
       </article>

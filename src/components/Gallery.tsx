@@ -26,15 +26,16 @@ export default function Gallery() {
     <div
       key={item.title}
       className={
-        item.size === "large"
-          ? "sm:col-span-2"
-          : ""
-      }
+  item.size === "large"
+    ? "lg:col-span-2 lg:row-span-2"
+    : ""
+}
     >
       <GalleryCard
         image={item.image}
         title={item.title}
         description={item.description}
+        size={item.size}
       />
     </div>
   ))}
