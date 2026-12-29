@@ -1,6 +1,8 @@
 
+
 import { useState } from "react"
 import GalleryCard from "../components/GalleryCard"
+import GalleryModal from "../components/GalleryModal"
 import { galleryData } from "../data/galleryData"
 
 const categories = ["All", "Art", "Animals", "Events", "Nature"] as const
@@ -11,12 +13,44 @@ export default function ExploreGallery() {
   const [selectedCategory, setSelectedCategory] =
     useState<Category>("All")
 
-  const filteredGallery =
-    selectedCategory === "All"
-      ? galleryData
-      : galleryData.filter(
-          (item) => item.category === selectedCategory
-        )
+  const [searchQuery, setSearchQuery] = useState("")
+  const [selectedIndex, setSelectedIndex] = useState<number | null>(null)
+
+  const filteredGallery = galleryData.filter((item) => {
+    const matchesCategory =
+      selectedCategory === "All" ||
+      item.category === selectedCategory
+
+    const searchText = searchQuery.toLowerCase().trim()
+
+    const matchesSearch =
+      item.title.toLowerCase().includes(searchText) ||
+      item.description.toLowerCase().includes(searchText)
+
+    return matchesCategory && matchesSearch
+  })
+
+  const selectedItem =
+    selectedIndex !== null
+      ? filteredGallery[selectedIndex]
+      : null
+
+  const showPrevious = () => {
+    if (selectedIndex === null) return
+
+    setSelectedIndex(
+      (selectedIndex - 1 + filteredGallery.length) %
+        filteredGallery.length
+    )
+  }
+
+  const showNext = () => {
+    if (selectedIndex === null) return
+
+    setSelectedIndex(
+      (selectedIndex + 1) % filteredGallery.length
+    )
+  }
 
   return (
     <main className="min-h-screen px-6 py-24">
@@ -36,6 +70,32 @@ export default function ExploreGallery() {
             Explore my collection of creative ideas, beautiful artwork
             and inspiring projects.
           </p>
+        </div>
+
+        {/* SEARCH */}
+        <div className="mb-8 max-w-md">
+          <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 px-4 py-3 transition focus-within:border-blue-400">
+            <span className="text-gray-400">⌕</span>
+
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(event) => setSearchQuery(event.target.value)}
+              placeholder="Search images..."
+              className="w-full bg-transparent text-white outline-none placeholder:text-gray-500"
+            />
+
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => setSearchQuery("")}
+                className="text-gray-400 hover:text-white"
+                aria-label="Clear search"
+              >
+                ✕
+              </button>
+            )}
+          </div>
         </div>
 
         {/* CATEGORY FILTERS */}
@@ -65,22 +125,24 @@ export default function ExploreGallery() {
           ))}
         </div>
 
-        {/* GALLERY GRID */}
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
-          {filteredGallery.map((item) => (
+        {/* RESULT COUNT */}
+        <p className="mb-6 text-sm text-gray-400">
+          Showing {filteredGallery.length} of {galleryData.length} images
+        </p>
+
+        {/* MASONRY GALLERY */}
+        <div className="columns-1 gap-8 sm:columns-2 lg:columns-3">
+          {filteredGallery.map((item, index) => (
             <div
               key={item.title}
-              className={
-                selectedCategory === "All" && item.size === "large"
-                  ? "lg:col-span-2 lg:row-span-2"
-                  : ""
-              }
+              className="mb-8 break-inside-avoid"
             >
               <GalleryCard
                 image={item.image}
                 title={item.title}
                 description={item.description}
                 size={item.size}
+                onOpen={() => setSelectedIndex(index)}
               />
             </div>
           ))}
@@ -88,12 +150,41 @@ export default function ExploreGallery() {
 
         {/* EMPTY STATE */}
         {filteredGallery.length === 0 && (
-          <p className="py-12 text-center text-gray-400">
-            No images found in this category.
-          </p>
+          <div className="py-16 text-center">
+            <p className="text-xl font-semibold text-white">
+              No images found
+            </p>
+
+            <p className="mt-2 text-gray-400">
+              Try another search or select a different category.
+            </p>
+
+            <button
+              onClick={() => {
+                setSearchQuery("")
+                setSelectedCategory("All")
+              }}
+              className="mt-6 rounded-lg bg-blue-500 px-6 py-3 font-semibold text-white transition hover:bg-blue-600"
+            >
+              Clear filters
+            </button>
+          </div>
+        )}
+
+        {/* MODAL */}
+        {selectedItem && (
+          <GalleryModal
+            image={selectedItem.image}
+            title={selectedItem.title}
+            description={selectedItem.description}
+            onClose={() => setSelectedIndex(null)}
+            onPrevious={showPrevious}
+            onNext={showNext}
+          />
         )}
 
       </div>
     </main>
   )
 }
+
